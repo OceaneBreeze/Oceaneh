@@ -40,9 +40,10 @@ export default defineConfig({
       output: {
         // Firebase and the animation library are large and rarely change —
         // splitting them keeps long term browser caching effective.
-        manualChunks: {
-          firebase: ['firebase/app', 'firebase/auth', 'firebase/firestore', 'firebase/storage'],
-          motion: ['framer-motion'],
+        manualChunks: (id) => {
+          if (id.includes('node_modules/firebase') || id.includes('node_modules/@firebase')) return 'firebase'
+          if (id.includes('node_modules/framer-motion') || id.includes('node_modules/motion')) return 'motion'
+          return null
         },
       },
     },
