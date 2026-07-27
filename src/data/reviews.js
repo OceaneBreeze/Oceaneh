@@ -1,0 +1,38 @@
+export const seedReviews = [
+  {
+    id: 'review-1',
+    mealId: 'pap-chicken',
+    name: 'Thandi M.',
+    rating: 5,
+    comment: 'Soft pap and perfectly seasoned chicken. Arrived warm at 9:15.',
+    photo: '/images/gallery-1.jpg',
+    createdAt: '2025-05-02T07:20:00.000Z',
+  },
+  {
+    id: 'review-2',
+    mealId: 'pap-beef-stew',
+    name: 'Sipho K.',
+    rating: 5,
+    comment: 'The stew is slow cooked properly, the meat falls apart.',
+    photo: '',
+    createdAt: '2025-05-04T07:40:00.000Z',
+  },
+  {
+    id: 'review-3',
+    mealId: 'rice-chicken',
+    name: 'Lerato N.',
+    rating: 4,
+    comment: 'Great value. I add extra chicken every time.',
+    photo: '/images/gallery-4.jpg',
+    createdAt: '2025-05-06T06:55:00.000Z',
+  },
+  {
+    id: 'review-4',
+    mealId: 'rice-beef-stew',
+    name: 'Ayanda D.',
+    rating: 5,
+    comment: 'Rich gravy over fluffy rice — my favourite morning meal.',
+    photo: '',
+    createdAt: '2025-05-09T07:05:00.000Z',
+  },
+]
