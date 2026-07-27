@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  function isAdmin() {
+    return request.auth != null &&
+      get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+  }
+
+  match /databases/{database}/documents {
+    // Menu is public to read, admin only to write.
+    match /meals/{mealId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Customers may create orders and read their own; admins see everything.
+    match /orders/{orderId} {
+      allow create: if true;
+      allow read: if isAdmin() || (request.auth != null && resource.data.userId == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if isAdmin();
+    }
+  }
+}
