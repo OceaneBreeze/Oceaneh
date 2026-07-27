@@ -63,7 +63,7 @@ export default function SalesOverview({ orders }) {
         <h3 className="font-display text-lg font-bold">Last 7 days</h3>
         <div className="mt-6 flex h-40 items-end gap-3">
           {chart.days.map((day) => (
-            <div key={day.label} className="flex flex-1 flex-col items-center gap-2">
+            <div key={day.label} className="flex h-full flex-1 flex-col items-center gap-2">
               <div className="flex w-full flex-1 items-end">
                 <div
                   className="w-full rounded-t-xl bg-brand/80 transition-all"
